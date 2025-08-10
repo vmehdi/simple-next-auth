@@ -1,0 +1,159 @@
+.container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: 2rem;
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3rem;
+    padding: 1.5rem;
+    background: #ffffff;
+    border-radius: 1rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+
+    .welcome {
+      .title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #111827;
+        margin-bottom: 0.5rem;
+        line-height: 2.5rem;
+      }
+
+      .subtitle {
+        color: #6b7280;
+        font-size: 1.125rem;
+        line-height: 1.75rem;
+      }
+    }
+  }
+
+  .content {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: 1fr;
+
+    .userCard {
+      background: #ffffff;
+      border-radius: 1rem;
+      padding: 2rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+
+      .userInfo {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+
+        .avatar {
+          width: 5rem;
+          height: 5rem;
+          border-radius: 50%;
+          object-fit: cover;
+          border: 3px solid #e5e7eb;
+        }
+
+        .userDetails {
+          .userName {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 0.5rem;
+            line-height: 2rem;
+          }
+
+          .userEmail {
+            color: #3b82f6;
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+            line-height: 1.5rem;
+          }
+
+          .userLocation {
+            color: #6b7280;
+            font-size: 0.875rem;
+            line-height: 1.25rem;
+          }
+        }
+      }
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+
+      .statCard {
+        background: #ffffff;
+        border-radius: 0.75rem;
+        padding: 1.5rem;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        text-align: center;
+
+        h3 {
+          font-size: 0.875rem;
+          font-weight: 500;
+          color: #6b7280;
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+          margin-bottom: 0.5rem;
+        }
+
+        p {
+          font-size: 1.25rem;
+          font-weight: 600;
+          color: #111827;
+          line-height: 1.75rem;
+        }
+      }
+    }
+  }
+
+  .loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 50vh;
+    font-size: 1.125rem;
+    color: #6b7280;
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .container {
+    padding: 1rem;
+
+    .header {
+      flex-direction: column;
+      gap: 1rem;
+      text-align: center;
+
+      .welcome {
+        .title {
+          font-size: 1.5rem;
+          line-height: 2rem;
+        }
+      }
+    }
+
+    .content {
+      .userCard {
+        .userInfo {
+          flex-direction: column;
+          text-align: center;
+
+          .avatar {
+            width: 4rem;
+            height: 4rem;
+          }
+        }
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+    }
+  }
+}
