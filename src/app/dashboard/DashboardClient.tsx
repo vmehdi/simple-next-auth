@@ -15,8 +15,8 @@ export default function DashboardClient({ user }: DashboardClientProps) {
   const router = useRouter();
   const { logout } = useAuth();
 
-  const handleLogout = () => {
-    logout();
+  const handleLogout = async () => {
+    await logout();
     router.push('/auth');
   };
 

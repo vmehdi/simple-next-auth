@@ -31,7 +31,7 @@ export default function AuthPage() {
 
     try {
       const user = await fetchRandomUser();
-      login(user);
+      await login(user);
       router.push('/dashboard');
     } catch (err) {
       setError('Failed to login. Please try again.');

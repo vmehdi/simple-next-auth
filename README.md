@@ -6,12 +6,13 @@ A modern authentication system built with Next.js 15, TypeScript, and SCSS Modul
 
 - ✅ **Modern Authentication Flow**: Login with phone number validation
 - ✅ **Persian Number Support**: Accepts both Persian (۰-۹) and English (0-9) digits
-- ✅ **Server-Side Rendering**: Full SSR support with cookies
+- ✅ **Server-Side Rendering**: Full SSR support with server-side cookies
 - ✅ **Responsive Design**: Mobile-first approach with SCSS Modules
 - ✅ **Type Safety**: Complete TypeScript coverage
 - ✅ **Form Validation**: Zod schema validation with react-hook-form
 - ✅ **Reusable Components**: Modular UI components with forwardRef
-- ✅ **Cookie-based Storage**: Secure authentication with HTTP-only cookies
+- ✅ **Secure Cookie Management**: HTTP-only cookies with Server Actions
+- ✅ **No Client-Side Dependencies**: Pure Next.js solution without external cookie libraries
 
 ## Tech Stack
 
@@ -19,8 +20,9 @@ A modern authentication system built with Next.js 15, TypeScript, and SCSS Modul
 - **Language**: TypeScript
 - **Styling**: SCSS Modules with nesting support
 - **Form Handling**: React Hook Form + Zod validation
-- **Authentication**: Cookie-based with js-cookie
+- **Authentication**: Server-side cookies with next/headers
 - **UI Components**: Custom reusable components
+- **Server Actions**: For secure cookie management
 
 ## Getting Started
 
@@ -73,6 +75,7 @@ src/
 │   └── AuthContext.tsx    # Authentication context
 ├── lib/                   # Utility functions
 │   ├── auth.ts           # Client-side auth utilities
+│   ├── server-actions.ts # Server Actions for cookie management
 │   ├── server-auth.ts    # Server-side auth utilities
 │   └── validation.ts     # Zod validation schemas
 ├── types/                 # TypeScript type definitions
@@ -86,12 +89,12 @@ src/
    - Phone number input with Persian/English number support
    - Zod validation for 11-digit Iranian mobile numbers
    - Fetches random user data from RandomUser API
-   - Stores user data in secure cookies
+   - Uses Server Actions to store user data in secure HTTP-only cookies
 
 2. **Dashboard Page** (`/dashboard`):
    - Server-side authentication check
    - Displays user information and profile picture
-   - Logout functionality
+   - Logout functionality with Server Actions
    - Automatic redirect to auth if not authenticated
 
 3. **Middleware**:
@@ -111,11 +114,13 @@ The phone number validation accepts both Persian and English digits:
 - Authentication state is available on both client and server
 - No hydration mismatches
 - SEO-friendly pages
+- Initial user state passed from server to client
 
 ### Security
-- HTTP-only cookies for authentication
+- HTTP-only cookies for authentication (not accessible via JavaScript)
 - Secure cookie options in production
 - SameSite strict policy
+- Server Actions for secure cookie management
 
 ### Responsive Design
 - Mobile-first approach
@@ -132,10 +137,10 @@ The app integrates with the [RandomUser API](https://randomuser.me/) to fetch us
 
 ### Available Scripts
 
-- `bun dev` - Start development server
-- `bun run build` - Build for production
-- `bun run start` - Start production server
-- `bun run lint` - Run ESLint
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run start` - Start production server
+- `npm run lint` - Run ESLint
 
 ### Code Style
 

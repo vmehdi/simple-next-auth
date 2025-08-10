@@ -14,14 +14,12 @@
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "zod": "^4.0.17",
-    "react-hook-form": "^7.62.0",
-    "js-cookie": "^3.0.5"
+    "react-hook-form": "^7.62.0"
   },
   "devDependencies": {
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@types/js-cookie": "^3.0.6",
     "eslint": "^9",
     "eslint-config-next": "15.4.6",
     "sass": "^1.90.0",
